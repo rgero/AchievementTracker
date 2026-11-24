@@ -50,7 +50,7 @@ const AchievementForm = forwardRef<AchievementFormHandle, AchievementFormProps>(
       date: achievement?.date ? new Date(achievement.date) : endOfDay(new Date()),
       weight: achievement?.weight || 2,
     });
-  }, [achievement]);
+  }, [achievement, reset]);
 
   return (
     <Container maxWidth="sm" disableGutters>

@@ -28,7 +28,8 @@ export const AchievementProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
   const { mutateAsync: addNewAchievement } = useMutation({
     mutationFn: async (achievement: Achievement) => {
-      achievement = { ...achievement, owner_id: user?.id };
+      if (!user) throw new Error("Cannot add an achievement without an authenticated user.");
+      achievement = { ...achievement, owner_id: user.id };
       if (!achievement.id) delete achievement.id;
       await addAchievement(achievement);
     },
@@ -42,7 +43,8 @@ export const AchievementProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
   const { mutateAsync: addMultipleAchievements } = useMutation({
     mutationFn: async (achievements: Achievement[]) => {
-      await addAchievements(achievements, user?.id);
+      if (!user) throw new Error("Cannot add achievements without an authenticated user.");
+      await addAchievements(achievements, user.id);
     },
     onSuccess: () => {
       toast.success("Achievements added successfully!");
@@ -53,6 +55,7 @@ export const AchievementProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
   const { mutateAsync: updateExistingAchievement } = useMutation({
     mutationFn: async (updatedData: Partial<Achievement>) => {
+      if (updatedData.id === undefined) throw new Error("Cannot update an achievement without an id.");
       await updateAchievement(updatedData.id, updatedData);
     },
     onSuccess: () => {

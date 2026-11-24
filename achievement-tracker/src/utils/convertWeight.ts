@@ -4,6 +4,6 @@ const weightValues: Record<string, string> = {
   "3": "High",
 };
 
-export const convertWeight = (weight: string): string => {
-  return weightValues[weight] ?? "Unknown";
+export const convertWeight = (weight: number): string => {
+  return weightValues[String(weight)] ?? "Unknown";
 };

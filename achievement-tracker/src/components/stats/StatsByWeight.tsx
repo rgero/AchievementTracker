@@ -10,7 +10,7 @@ const StatsByWeight = () => {
 
   const byWeight = Object.entries(
     achievements.reduce((acc, achievement) => {
-      const weight = convertWeight(achievement.weight.toString());
+      const weight = convertWeight(achievement.weight);
       acc[weight] = (acc[weight] || 0) + 1;
       return acc;
     }, {} as Record<string, number>)

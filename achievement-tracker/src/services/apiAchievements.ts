@@ -21,7 +21,7 @@ export const getAchievements = async () => {
 };
 
 export const getStatsAchievements = async () => {
-  let query = supabase.from('achievements').select('date,weight', {count: "exact"})
+  const query = supabase.from('achievements').select('date,weight', {count: "exact"})
   const {data, error, count} = await query;
   if (error) {
     console.error(error);
@@ -49,7 +49,7 @@ export const getAchievement = async (id: number) => {
   };
 };
 
-export const deleteAchievement = async (id) => 
+export const deleteAchievement = async (id: number) =>
 {
   const { error } = await supabase
       .from('achievements')

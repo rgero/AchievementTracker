@@ -3,8 +3,9 @@ import { Box, Button, Stack, Typography } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import { useDropzone } from "react-dropzone";
 import { useState } from "react";
+import { Achievement } from "../../interfaces/Achievement";
 
-const FileSelector = ({ onJSONLoad }: { onJSONLoad: (json: any) => void }) => {
+const FileSelector = ({ onJSONLoad }: { onJSONLoad: (json: Achievement[]) => void }) => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
@@ -23,7 +24,7 @@ const FileSelector = ({ onJSONLoad }: { onJSONLoad: (json: any) => void }) => {
       const reader = new FileReader();
       reader.onload = (event) => {
         try {
-          const json = JSON.parse(event.target?.result as string);
+          const json = JSON.parse(event.target?.result as string) as Achievement[];
           onJSONLoad(json);
         } catch (error) {
           console.error("Error parsing JSON file", error);
